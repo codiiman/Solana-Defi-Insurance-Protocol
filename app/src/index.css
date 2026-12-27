@@ -1,0 +1,284 @@
+:root {
+  color-scheme: dark;
+  --bg: #10140f;
+  --bg-2: #181e16;
+  --line: #2c3628;
+  --text: #e7eedf;
+  --muted: #9aa890;
+  --accent: #c6a15b;
+  --accent-2: #7ea36a;
+  --danger: #c46b5a;
+  --ok: #7ea36a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  min-height: 100%;
+  background: radial-gradient(circle at top left, #1c2618, var(--bg) 42%);
+  color: var(--text);
+  font-family: "IBM Plex Sans", sans-serif;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+.shell {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 32px 20px 64px;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: end;
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  color: var(--accent);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 12px;
+}
+
+h1,
+h2,
+h3 {
+  font-family: "IBM Plex Serif", serif;
+  margin: 0;
+}
+
+h1 {
+  font-size: 48px;
+}
+
+.top-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: var(--muted);
+  font-size: 13px;
+  text-align: right;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 28px 0 16px;
+}
+
+.tab,
+.pool,
+.stack button,
+.row-actions button {
+  border: 1px solid var(--line);
+  background: var(--bg-2);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.tab {
+  padding: 8px 12px;
+}
+
+.tab.active,
+.pool.selected {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.notice {
+  color: var(--muted);
+  margin: 0 0 20px;
+}
+
+.grid {
+  display: grid;
+  gap: 14px;
+}
+
+.stats {
+  grid-template-columns: repeat(4, 1fr);
+  margin-bottom: 18px;
+}
+
+.stats article,
+.panel,
+.pool,
+.risk {
+  background: color-mix(in srgb, var(--bg-2) 88%, black);
+  border: 1px solid var(--line);
+  padding: 16px;
+}
+
+.stats p,
+.pool span,
+dt,
+.risk p {
+  color: var(--muted);
+  margin: 0;
+}
+
+.stats strong,
+.quote {
+  display: block;
+  margin-top: 8px;
+  font-size: 28px;
+}
+
+.pools {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.pool {
+  text-align: left;
+  width: 100%;
+}
+
+.pool-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.pool dl,
+.facts,
+.risk dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 0;
+}
+
+dd {
+  margin: 4px 0 0;
+}
+
+.bar {
+  margin-top: 14px;
+  height: 6px;
+  background: #243022;
+}
+
+.bar span {
+  display: block;
+  height: 100%;
+  background: var(--accent-2);
+}
+
+.panel {
+  margin-top: 18px;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 24px;
+}
+
+.stack {
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+label {
+  display: grid;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+input,
+select {
+  background: #10140f;
+  border: 1px solid var(--line);
+  color: var(--text);
+  padding: 10px;
+}
+
+.stack button,
+.row-actions button {
+  padding: 10px 12px;
+}
+
+.stack button {
+  background: var(--accent);
+  color: #1a1408;
+  border-color: var(--accent);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 16px;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+
+.row-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.risks {
+  grid-template-columns: repeat(2, 1fr);
+  margin-top: 16px;
+}
+
+.band {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 12px;
+}
+
+.band.low {
+  color: var(--ok);
+}
+.band.moderate {
+  color: var(--accent);
+}
+.band.elevated,
+.band.high {
+  color: var(--danger);
+}
+
+.risk strong {
+  display: block;
+  font-size: 32px;
+  margin: 10px 0;
+}
+
+@media (max-width: 800px) {
+  .stats,
+  .pools,
+  .split,
+  .risks,
+  .top {
+    grid-template-columns: 1fr;
+    display: grid;
+  }
+
+  .top-meta {
+    text-align: left;
+  }
+}
